@@ -11,5 +11,7 @@
 {{product.description}}<br><br>
 {{product.is_available}}<br><br>
 {{product.created_at}}<br><br>
+<a href="{% url 'delete' product.pk %}"> Delete </a>
+
 </body>
 </html>

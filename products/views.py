@@ -1,5 +1,5 @@
-from django.shortcuts import render
-from django.views.generic import ListView,DetailView,CreateView,UpdateView
+from django.shortcuts import render, redirect
+from django.views.generic import ListView,DetailView,CreateView,UpdateView,DeleteView
 from .models import Product
 from .forms import ProductForms
 from django.urls import reverse_lazy
@@ -27,3 +27,9 @@ class ProductUpdateView(UpdateView):
     form_class = ProductForms
     template_name = 'Update_product.html'
     success_url = reverse_lazy('List')
+
+def delete(request, pk):
+    product = Product.objects.filter(id=pk).first()
+    product.delete()
+    return redirect('List')
+
