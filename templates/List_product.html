@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product List</title>
+</head>
+<body>
+<h1>Product List</h1>
+<ul>
+    {% for item in product %}
+        <a href ="{% url 'detail' item.pk%}">
+    <li>{{ item.name }} - ${{ item.price }} - Quantity: {{ item.quantity }}</li>
+    {% empty %}
+        <li>No products available.</li>
+    {% endfor %}
+</ul>
+</body>
+</html>
